@@ -35,7 +35,7 @@ const ProgressBar = ({ value, max }) => {
 };
 
 const StatCard = ({ icon: Icon, label, value, sub, color = "#2563eb" }) => (
-  <div className="bg-white rounded-xl p-4 border border-slate-100 shadow-sm">
+  <div className="bg-blue-50 rounded-xl p-4 border border-slate-100 shadow-sm">
     <div className="flex items-center justify-between mb-3">
       <span className="text-sm text-slate-500">{label}</span>
       <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ background: color + "20" }}>
@@ -90,7 +90,7 @@ const Sidebar = ({ items, active, onSelect, user, onLogout }) => (
 );
 
 const TopBar = ({ title }) => (
-  <div className="h-14 bg-white border-b border-slate-100 flex items-center justify-between px-6 flex-shrink-0">
+  <div className="h-14 bg-blue-50 border-b border-slate-100 flex items-center justify-between px-6 flex-shrink-0">
     <h1 className="text-slate-800 font-semibold">{title}</h1>
     <div className="flex items-center gap-3">
       <button className="relative p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded-lg"><Bell size={18} /><span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full" /></button>
@@ -104,7 +104,7 @@ const ChatUI = ({ messages, setMessages }) => {
   const send = () => { if (!input.trim()) return; setMessages(m => [...m, { from: "Me", text: input, time: "Now", mine: true }]); setInput(""); };
   return (
     <div className="max-w-2xl flex flex-col" style={{ height: "calc(100vh - 145px)" }}>
-      <div className="flex-1 overflow-y-auto space-y-3 mb-4 bg-white rounded-2xl border border-slate-100 p-4">
+      <div className="flex-1 overflow-y-auto space-y-3 mb-4 bg-blue-50 rounded-2xl border border-slate-100 p-4">
         {messages.map((msg, i) => (
           <div key={i} className={`flex ${msg.mine ? "justify-end" : "justify-start"}`}>
             {!msg.mine && <AvatarIcon name={msg.from} size={28} />}
@@ -116,7 +116,7 @@ const ChatUI = ({ messages, setMessages }) => {
           </div>
         ))}
       </div>
-      <div className="flex items-center gap-2 bg-white rounded-xl border border-slate-200 p-2 shadow-sm">
+      <div className="flex items-center gap-2 bg-blue-50 rounded-xl border border-slate-200 p-2 shadow-sm">
         <input value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => e.key === "Enter" && send()} placeholder="Type a message..." className="flex-1 text-sm px-2 outline-none text-slate-700" />
         <button className="p-1.5 text-slate-400 hover:text-slate-600"><Upload size={15} /></button>
         <button onClick={send} className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center hover:bg-blue-700"><Send size={14} className="text-white" /></button>
@@ -180,14 +180,14 @@ const LoginPage = ({ onLogin, onNav }) => {
     { label: "Admin", name: "Admin Selim", role: "admin" },
   ];
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-blue-100 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <div className="w-12 h-12 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4"><Rocket size={22} className="text-white" /></div>
           <h2 className="text-2xl font-bold text-slate-800">Welcome back</h2>
           <p className="text-slate-500 text-sm mt-1">Sign in to your SIMS account</p>
         </div>
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 mb-4">
+        <div className="bg-blue-50 rounded-2xl shadow-sm border border-slate-100 p-6 mb-4">
           <div className="space-y-4 mb-5">
             <div><label className="block text-sm font-medium text-slate-700 mb-1">Email address</label>
               <input value={email} onChange={e => setEmail(e.target.value)} type="email" placeholder="you@example.com" className="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-50 text-slate-800" /></div>
@@ -198,7 +198,7 @@ const LoginPage = ({ onLogin, onNav }) => {
             className="w-full bg-blue-600 text-white rounded-lg py-2.5 text-sm font-medium hover:bg-blue-700 mb-4">Sign In</button>
           <p className="text-center text-sm text-slate-500">No account? <button onClick={() => onNav("register")} className="text-blue-600 font-medium hover:underline">Register</button></p>
         </div>
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4">
+        <div className="bg-blue-50 rounded-2xl shadow-sm border border-slate-100 p-4">
           <p className="text-xs text-slate-400 text-center mb-3 font-medium uppercase tracking-wide">Quick Demo Login</p>
           <div className="space-y-2">
             {demos.map(d => (
@@ -223,7 +223,7 @@ const RegisterPage = ({ onLogin, onNav }) => {
   const [step, setStep] = useState(1); const [role, setRole] = useState("");
   const [form, setForm] = useState({ name: "", email: "", password: "", agreed: false });
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-blue-100 flex items-center justify-center p-4">
       <div className="w-full max-w-lg">
         <div className="text-center mb-8">
           <h2 className="text-2xl font-bold text-slate-800">Create your account</h2>
@@ -239,7 +239,7 @@ const RegisterPage = ({ onLogin, onNav }) => {
               {[{ id: "startup", icon: Rocket, title: "Startup", desc: "Submit ideas & find investors", color: "#2563eb" },
                 { id: "investor", icon: DollarSign, title: "Investor", desc: "Discover & fund startups", color: "#7c3aed" }].map(r => (
                 <div key={r.id} onClick={() => setRole(r.id)}
-                  className={`bg-white rounded-2xl p-6 border-2 cursor-pointer text-center transition-all ${role === r.id ? "border-blue-500 shadow-md" : "border-slate-100 hover:border-slate-200"}`}>
+                  className={`rounded-2xl p-6 border-2 cursor-pointer text-center transition-all ${r.id === 'startup' ? 'bg-blue-100' : 'bg-purple-100'} ${role === r.id ? "border-blue-500 shadow-md" : "border-slate-100 hover:border-slate-200"}`}>
                   <div className="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-3" style={{ background: r.color + "15" }}><r.icon size={22} style={{ color: r.color }} /></div>
                   <h3 className="font-semibold text-slate-800 mb-1">{r.title}</h3>
                   <p className="text-xs text-slate-500">{r.desc}</p>
@@ -255,7 +255,7 @@ const RegisterPage = ({ onLogin, onNav }) => {
           </div>
         )}
         {step === 2 && (
-          <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+          <div className="bg-blue-50 rounded-2xl shadow-sm border border-slate-100 p-6">
             <div className="flex items-center gap-2 mb-5">
               <button onClick={() => setStep(1)} className="text-slate-400 hover:text-slate-600"><X size={16} /></button>
               <Badge label={role === "startup" ? "Startup Account" : "Investor Account"} color="blue" />
@@ -303,7 +303,7 @@ const StartupDashboard = ({ user, onLogout }) => {
   const titles = { overview: "Dashboard Overview", myidea: "My Business Idea", submit: "Submit Business Idea", investors: "Investor Interest", messages: "Messages", documents: "Documents" };
 
   return (
-    <div className="flex h-screen bg-slate-50 overflow-hidden">
+    <div className="flex h-screen bg-blue-100 overflow-hidden">
       <Sidebar items={nav} active={active} onSelect={setActive} user={user} onLogout={onLogout} />
       <div className="flex-1 flex flex-col overflow-hidden">
         <TopBar title={titles[active]} />
@@ -317,14 +317,14 @@ const StartupDashboard = ({ user, onLogout }) => {
                 <StatCard icon={MessageSquare} label="Unread Messages" value="1" sub="From Alex Reeves" color="#d97706" />
                 <StatCard icon={Award} label="Profile Status" value="Approved" sub="Verified Badge Active" color="#059669" />
               </div>
-              <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+              <div className="bg-blue-50 rounded-2xl p-5 border border-slate-100 shadow-sm">
                 <h3 className="text-sm font-semibold text-slate-700 mb-3">Funding Progress — HealthTech Solutions</h3>
                 <ProgressBar value={s.raised} max={s.required} />
                 <ResponsiveContainer width="100%" height={110} className="mt-4">
                   <LineChart data={FUNDING_DATA}><CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" /><XAxis dataKey="month" tick={{ fontSize: 11 }} /><YAxis tick={{ fontSize: 11 }} /><Tooltip formatter={v => [`$${v}K`, "Raised"]} /><Line type="monotone" dataKey="amount" stroke="#2563eb" strokeWidth={2} dot={false} /></LineChart>
                 </ResponsiveContainer>
               </div>
-              <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+              <div className="bg-blue-50 rounded-2xl p-5 border border-slate-100 shadow-sm">
                 <h3 className="text-sm font-semibold text-slate-700 mb-3">Recent Activity</h3>
                 {[
                   { icon: Eye, text: "Alex Reeves viewed your startup profile", time: "2 hours ago", c: "#2563eb" },
@@ -343,7 +343,7 @@ const StartupDashboard = ({ user, onLogout }) => {
 
           {active === "myidea" && (
             <div className="max-w-2xl space-y-4">
-              <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+              <div className="bg-blue-50 rounded-2xl p-6 border border-slate-100 shadow-sm">
                 <div className="flex items-start justify-between mb-4">
                   <div><h2 className="text-lg font-semibold text-slate-800">{s.name}</h2>
                     <div className="flex items-center gap-2 mt-1"><Badge label={s.category} color="blue" /><Badge label={s.stage} color="purple" /><Badge label="Approved" color="green" /></div></div>
@@ -356,7 +356,7 @@ const StartupDashboard = ({ user, onLogout }) => {
                 </div>
                 <ProgressBar value={s.raised} max={s.required} />
               </div>
-              <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+              <div className="bg-blue-50 rounded-2xl p-5 border border-slate-100 shadow-sm">
                 <h3 className="text-sm font-semibold text-slate-700 mb-3">Uploaded Documents</h3>
                 {["Pitch Deck — HealthTech_Pitch_v2.pdf", "Business Proposal — SIMS_Proposal_Final.pdf", "Financial Projections — Projections_2026.xlsx"].map((doc, i) => (
                   <div key={i} className="flex items-center justify-between py-2.5 border-b border-slate-50 last:border-0">
@@ -371,7 +371,7 @@ const StartupDashboard = ({ user, onLogout }) => {
           {active === "submit" && (
             <div className="max-w-2xl">
               {submitted ? (
-                <div className="bg-white rounded-2xl p-10 border border-slate-100 shadow-sm text-center">
+                <div className="bg-blue-50 rounded-2xl p-10 border border-slate-100 shadow-sm text-center">
                   <CheckCircle size={48} className="text-emerald-500 mx-auto mb-4" />
                   <h2 className="text-xl font-semibold text-slate-800 mb-2">Idea Submitted!</h2>
                   <p className="text-slate-500 text-sm mb-6">Your business idea is under Admin review. You'll be notified once approved.</p>
@@ -379,7 +379,7 @@ const StartupDashboard = ({ user, onLogout }) => {
                     className="px-5 py-2.5 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Submit Another</button>
                 </div>
               ) : (
-                <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+                <div className="bg-blue-50 rounded-2xl p-6 border border-slate-100 shadow-sm">
                   <h2 className="text-base font-semibold text-slate-800 mb-5">Submit Your Business Idea</h2>
                   <div className="space-y-4">
                     {[{ k: "title", l: "Business Name", p: "e.g. HealthTech Solutions", t: "text" }, { k: "funding", l: "Required Funding ($)", p: "e.g. 200000", t: "number" }, { k: "equity", l: "Equity Offered (%)", p: "e.g. 10", t: "number" }].map(f => (
@@ -393,11 +393,11 @@ const StartupDashboard = ({ user, onLogout }) => {
                       </select></div>
                     <div><label className="block text-sm font-medium text-slate-700 mb-1">Business Description</label>
                       <textarea rows={4} placeholder="Describe your business idea, the problem you're solving, and your proposed solution..." value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} className="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-blue-400 resize-none text-slate-800" /></div>
-                    <div className="border-2 border-dashed border-slate-200 rounded-xl p-6 text-center">
+                    <div className="border-2 border-dashed border-slate-200 rounded-xl p-6 text-center bg-blue-50">
                       <Upload size={24} className="text-slate-400 mx-auto mb-2" />
                       <p className="text-sm text-slate-600 font-medium">Upload Pitch Deck</p>
                       <p className="text-xs text-slate-400 mt-1">PDF or PPTX, up to 20MB</p>
-                      <button className="mt-3 px-4 py-1.5 border border-slate-200 rounded-lg text-xs text-slate-600 hover:bg-slate-50">Browse Files</button>
+                      <button className="mt-3 px-4 py-1.5 bg-blue-600 text-white rounded-lg text-xs hover:bg-blue-700">Browse Files</button>
                     </div>
                     <button onClick={() => setSubmitted(true)} className="w-full bg-blue-600 text-white rounded-xl py-3 font-medium text-sm hover:bg-blue-700">Submit for Review</button>
                   </div>
@@ -414,7 +414,7 @@ const StartupDashboard = ({ user, onLogout }) => {
                 { name: "Sarah Kim", type: "VC Fund — TechVentures", amount: "$100,000", equity: "8%", msg: "We'd like to lead your seed round.", time: "1d ago", st: "responded" },
                 { name: "David Chen", type: "Impact Investor", amount: "$30,000", equity: "3%", msg: "Love the social impact angle here.", time: "3d ago", st: "pending" },
               ].map((inv, i) => (
-                <div key={i} className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+                <div key={i} className="bg-blue-50 rounded-2xl p-5 border border-slate-100 shadow-sm">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-center gap-3"><AvatarIcon name={inv.name} size={40} />
                       <div><p className="font-semibold text-slate-800 text-sm">{inv.name}</p><p className="text-xs text-slate-500">{inv.type}</p></div>
@@ -429,7 +429,7 @@ const StartupDashboard = ({ user, onLogout }) => {
                   </div>
                   <div className="flex gap-2">
                     <button onClick={() => setActive("messages")} className="flex-1 py-2 bg-blue-600 text-white rounded-lg text-xs font-medium hover:bg-blue-700">Reply</button>
-                    <button className="flex-1 py-2 border border-slate-200 text-slate-600 rounded-lg text-xs font-medium hover:bg-slate-50">Schedule Meeting</button>
+                    <button className="flex-1 py-2 bg-purple-600 text-white rounded-lg text-xs font-medium hover:bg-purple-700">Schedule Meeting</button>
                   </div>
                 </div>
               ))}
@@ -440,13 +440,13 @@ const StartupDashboard = ({ user, onLogout }) => {
 
           {active === "documents" && (
             <div className="max-w-2xl space-y-4">
-              <div className="border-2 border-dashed border-slate-200 rounded-2xl p-8 text-center bg-white">
+              <div className="border-2 border-dashed border-slate-200 rounded-2xl p-8 text-center bg-blue-50">
                 <Upload size={32} className="text-slate-400 mx-auto mb-3" />
                 <p className="font-medium text-slate-700 mb-1">Upload Documents</p>
                 <p className="text-sm text-slate-400 mb-4">Pitch decks, proposals, ID documents — max 20MB each</p>
                 <button className="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Choose Files</button>
               </div>
-              <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+              <div className="bg-blue-50 rounded-2xl p-5 border border-slate-100 shadow-sm">
                 <h3 className="text-sm font-semibold text-slate-700 mb-3">Uploaded Files</h3>
                 {[
                   { name: "HealthTech_Pitch_v2.pdf", size: "3.2 MB", date: "Feb 15, 2026", type: "Pitch Deck" },
@@ -491,7 +491,7 @@ const InvestorDashboard = ({ user, onLogout }) => {
   const titles = { overview: "Investor Dashboard", browse: "Browse Startups", favourites: "My Favourites", portfolio: "My Investments", messages: "Messages" };
 
   return (
-    <div className="flex h-screen bg-slate-50 overflow-hidden">
+    <div className="flex h-screen bg-blue-100 overflow-hidden">
       <Sidebar items={nav} active={active} onSelect={id => { setSelected(null); setActive(id); }} user={user} onLogout={onLogout} />
       <div className="flex-1 flex flex-col overflow-hidden">
         <TopBar title={titles[active]} />
@@ -505,13 +505,13 @@ const InvestorDashboard = ({ user, onLogout }) => {
                 <StatCard icon={Star} label="Favourited" value="1" sub="Startup saved" color="#d97706" />
                 <StatCard icon={TrendingUp} label="Avg. Return Est." value="22%" sub="Portfolio average" color="#059669" />
               </div>
-              <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+              <div className="bg-blue-50 rounded-2xl p-5 border border-slate-100 shadow-sm">
                 <h3 className="text-sm font-semibold text-slate-700 mb-4">Platform Activity</h3>
                 <ResponsiveContainer width="100%" height={140}>
                   <BarChart data={ACTIVITY_DATA}><CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" /><XAxis dataKey="month" tick={{ fontSize: 11 }} /><YAxis tick={{ fontSize: 11 }} /><Tooltip /><Bar dataKey="startups" name="New Startups" fill="#3b82f6" radius={[4,4,0,0]} /><Bar dataKey="investors" name="Active Investors" fill="#7c3aed" radius={[4,4,0,0]} /></BarChart>
                 </ResponsiveContainer>
               </div>
-              <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+              <div className="bg-blue-50 rounded-2xl p-5 border border-slate-100 shadow-sm">
                 <h3 className="text-sm font-semibold text-slate-700 mb-3">My Portfolio</h3>
                 {STARTUPS.slice(0, 2).map(s => (
                   <div key={s.id} className="py-3 border-b border-slate-50 last:border-0">
@@ -541,7 +541,7 @@ const InvestorDashboard = ({ user, onLogout }) => {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {filtered.map(s => (
-                  <div key={s.id} className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                  <div key={s.id} className="bg-blue-50 rounded-2xl p-5 border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
                     <div className="flex items-start justify-between mb-3">
                       <div>
                         <div className="flex items-center gap-2"><h3 className="font-semibold text-slate-800">{s.name}</h3>{s.verified && <CheckCircle size={13} className="text-blue-500" />}</div>
@@ -567,7 +567,7 @@ const InvestorDashboard = ({ user, onLogout }) => {
           {active === "browse" && selected && (
             <div className="max-w-2xl">
               <button onClick={() => setSelected(null)} className="flex items-center gap-1 text-sm text-slate-500 hover:text-slate-700 mb-4"><X size={14} /> Back to list</button>
-              <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+              <div className="bg-blue-50 rounded-2xl p-6 border border-slate-100 shadow-sm">
                 <div className="flex items-start justify-between mb-4">
                   <div>
                     <div className="flex items-center gap-2"><h2 className="text-xl font-semibold text-slate-800">{selected.name}</h2>{selected.verified && <Badge label="Verified" color="green" />}</div>
@@ -595,7 +595,7 @@ const InvestorDashboard = ({ user, onLogout }) => {
               {STARTUPS.filter(s => favs.includes(s.id)).length === 0 ? (
                 <div className="col-span-2 text-center py-12 text-slate-400"><Star size={32} className="mx-auto mb-3 opacity-30" /><p className="text-sm">No favourites yet. Star startups while browsing.</p></div>
               ) : STARTUPS.filter(s => favs.includes(s.id)).map(s => (
-                <div key={s.id} className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+                <div key={s.id} className="bg-blue-50 rounded-2xl p-5 border border-slate-100 shadow-sm">
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2"><h3 className="font-semibold text-slate-800">{s.name}</h3>{s.verified && <CheckCircle size={13} className="text-blue-500" />}</div>
                     <Star size={16} className="text-amber-500" fill="currentColor" />
@@ -610,7 +610,7 @@ const InvestorDashboard = ({ user, onLogout }) => {
           {active === "portfolio" && (
             <div className="max-w-2xl space-y-4">
               {STARTUPS.slice(0, 2).map((s, i) => (
-                <div key={s.id} className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+                <div key={s.id} className="bg-blue-50 rounded-2xl p-5 border border-slate-100 shadow-sm">
                   <div className="flex items-start justify-between mb-3">
                     <div><h3 className="font-semibold text-slate-800">{s.name}</h3><p className="text-xs text-slate-400">Invested {i === 0 ? "Jan 20, 2026" : "Feb 1, 2026"}</p></div>
                     <Badge label="Active" color="green" />
@@ -650,7 +650,7 @@ const AdminDashboard = ({ user, onLogout }) => {
   const titles = { overview: "Admin Overview", approvals: "Pending Approvals", users: "User Management", analytics: "Analytics", settings: "System Settings" };
 
   return (
-    <div className="flex h-screen bg-slate-50 overflow-hidden">
+    <div className="flex h-screen bg-blue-100 overflow-hidden">
       <Sidebar items={nav} active={active} onSelect={setActive} user={user} onLogout={onLogout} />
       <div className="flex-1 flex flex-col overflow-hidden">
         <TopBar title={titles[active]} />
@@ -664,7 +664,7 @@ const AdminDashboard = ({ user, onLogout }) => {
                 <StatCard icon={Clock} label="Pending Review" value={pending.length} sub="Awaiting approval" color="#d97706" />
                 <StatCard icon={DollarSign} label="Total Funding" value="$730K" sub="Across all startups" color="#059669" />
               </div>
-              <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+              <div className="bg-blue-50 rounded-2xl p-5 border border-slate-100 shadow-sm">
                 <h3 className="text-sm font-semibold text-slate-700 mb-4">Platform Activity (6 months)</h3>
                 <ResponsiveContainer width="100%" height={150}>
                   <BarChart data={ACTIVITY_DATA}><CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" /><XAxis dataKey="month" tick={{ fontSize: 11 }} /><YAxis tick={{ fontSize: 11 }} /><Tooltip /><Bar dataKey="startups" name="New Startups" fill="#3b82f6" radius={[4,4,0,0]} /><Bar dataKey="investors" name="Active Investors" fill="#7c3aed" radius={[4,4,0,0]} /></BarChart>
@@ -683,13 +683,13 @@ const AdminDashboard = ({ user, onLogout }) => {
           {active === "approvals" && (
             <div className="max-w-2xl space-y-4">
               {startups.filter(s => s.status !== "approved").length === 0 ? (
-                <div className="bg-white rounded-2xl p-10 text-center border border-slate-100">
+                <div className="bg-blue-50 rounded-2xl p-10 text-center border border-slate-100">
                   <CheckCircle size={40} className="text-emerald-500 mx-auto mb-3" />
                   <p className="font-semibold text-slate-700">All caught up!</p>
                   <p className="text-sm text-slate-400 mt-1">No pending approvals at this time.</p>
                 </div>
               ) : startups.filter(s => s.status !== "approved").map(s => (
-                <div key={s.id} className={`bg-white rounded-2xl p-5 border shadow-sm ${s.status === "rejected" ? "border-red-100 opacity-60" : "border-slate-100"}`}>
+                <div key={s.id} className={`bg-blue-50 rounded-2xl p-5 border shadow-sm ${s.status === "rejected" ? "border-red-100 opacity-60" : "border-slate-100"}`}>
                   <div className="flex items-start justify-between mb-3">
                     <div>
                       <div className="flex items-center gap-2"><h3 className="font-semibold text-slate-800">{s.name}</h3><Badge label={s.status === "rejected" ? "Rejected" : "Pending"} color={s.status === "rejected" ? "red" : "amber"} /></div>
@@ -706,7 +706,7 @@ const AdminDashboard = ({ user, onLogout }) => {
                     <div className="flex gap-2">
                       <button onClick={() => setStartups(ss => ss.map(x => x.id === s.id ? { ...x, status: "approved" } : x))} className="flex-1 py-2 bg-emerald-600 text-white rounded-lg text-sm font-medium hover:bg-emerald-700 flex items-center justify-center gap-1"><CheckCircle size={14} /> Approve</button>
                       <button onClick={() => setStartups(ss => ss.map(x => x.id === s.id ? { ...x, status: "rejected" } : x))} className="flex-1 py-2 bg-red-50 text-red-600 border border-red-100 rounded-lg text-sm font-medium hover:bg-red-100 flex items-center justify-center gap-1"><X size={14} /> Reject</button>
-                      <button className="px-3 py-2 border border-slate-200 text-slate-600 rounded-lg text-sm hover:bg-slate-50 flex items-center gap-1"><Eye size={14} /> View</button>
+                      <button className="px-3 py-2 bg-green-600 text-white rounded-lg text-sm hover:bg-green-700 flex items-center gap-1"><Eye size={14} /> View</button>
                     </div>
                   )}
                 </div>
@@ -716,7 +716,7 @@ const AdminDashboard = ({ user, onLogout }) => {
 
           {active === "users" && (
             <div className="max-w-3xl">
-              <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+              <div className="bg-blue-50 rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
                 <div className="p-4 border-b border-slate-100 flex items-center justify-between">
                   <h3 className="text-sm font-semibold text-slate-700">Registered Users</h3>
                   <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">
@@ -753,7 +753,7 @@ const AdminDashboard = ({ user, onLogout }) => {
           {active === "analytics" && (
             <div className="space-y-5 max-w-3xl">
               <div className="grid grid-cols-2 gap-5">
-                <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+                <div className="bg-blue-50 rounded-2xl p-5 border border-slate-100 shadow-sm">
                   <h3 className="text-sm font-semibold text-slate-700 mb-4">Startups by Category</h3>
                   <div className="space-y-3">
                     {INVEST_DATA.map(d => (
@@ -764,14 +764,14 @@ const AdminDashboard = ({ user, onLogout }) => {
                     ))}
                   </div>
                 </div>
-                <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+                <div className="bg-blue-50 rounded-2xl p-5 border border-slate-100 shadow-sm">
                   <h3 className="text-sm font-semibold text-slate-700 mb-4">Funding Trend</h3>
                   <ResponsiveContainer width="100%" height={155}>
                     <LineChart data={FUNDING_DATA}><CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" /><XAxis dataKey="month" tick={{ fontSize: 11 }} /><YAxis tick={{ fontSize: 11 }} /><Tooltip /><Line type="monotone" dataKey="amount" stroke="#2563eb" strokeWidth={2} dot={{ r: 3 }} /></LineChart>
                   </ResponsiveContainer>
                 </div>
               </div>
-              <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+              <div className="bg-blue-50 rounded-2xl p-5 border border-slate-100 shadow-sm">
                 <h3 className="text-sm font-semibold text-slate-700 mb-4">Key Metrics</h3>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                   {[["Approval Rate", "73%"], ["Avg. Funding Goal", "$250K"], ["Avg. Match Time", "8 days"], ["Active Chats", "34"]].map(([l, v]) => (
